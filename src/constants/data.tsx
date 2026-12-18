@@ -53,6 +53,7 @@ import { ProjectType, ReviewType } from "../types";
 
 type Category =
   | "Home"
+  | "LinkTree"
   | "Links"
   | "Projects"
   | "CaseStudies"
@@ -76,7 +77,9 @@ type Category =
   | "Feed"
   | "Toolspedia"
   | "Flagships"
-  | "Resources";
+  | "Resources"
+  | "Privacy"
+  | "Terms";
 
 export const categoryDescriptions: Record<string, string> = {
   All: "Explore my complete portfolio of projects, apps, and experiments.",
@@ -92,7 +95,8 @@ export const categoryDescriptions: Record<string, string> = {
 
 export const tabs: { name: Category; icon: React.ReactNode }[] = [
   { name: "Home", icon: <Compass size={16} strokeWidth={1.35} /> },
-  { name: "Links", icon: <LinkIcon size={16} strokeWidth={1.35} /> },
+  { name: "LinkTree", icon: <LinkIcon size={16} strokeWidth={1.35} /> },
+  { name: "Links", icon: <Newspaper size={16} strokeWidth={1.35} /> },
   { name: "Store", icon: <ShoppingBag size={16} strokeWidth={1.35} /> },
   { name: "Apps", icon: <LayoutGrid size={16} strokeWidth={1.35} /> },
   { name: "CaseStudies", icon: <Sparkles size={16} strokeWidth={1.35} /> },

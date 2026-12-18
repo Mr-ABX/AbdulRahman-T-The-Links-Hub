@@ -30,7 +30,7 @@ export const VerticalHeader = ({
 
   const navGroups = [
     { label: "Home", tab: "Home" },
-    { label: "Platform", items: ["Vortex", "Store", "Links", "Prompts", "Apps", "Toolspedia"] },
+    { label: "Platform", items: ["Vortex", "Store", "LinkTree", "Links", "Prompts", "Apps", "Toolspedia"] },
     { label: "Work", items: ["CaseStudies", "Flagships", "Projects", "Services", "Automation"] },
     { label: "Insights", items: ["Journal", "Academy", "Resources", "Music", "Blog", "Feed", "Ebooks"] },
     { label: "About", items: ["About", "Reviews", "Connect", "Community"] },
@@ -151,6 +151,8 @@ export const VerticalHeader = ({
                         const tabInfo = tabs.find((t) => t.name === item);
                         const displayName = 
                           item === "CaseStudies" ? "Case Studies" :
+                          item === "LinkTree" ? "Link Tree" :
+                          item === "Links" ? "Links & Updates" :
                           item === "Apps" ? "Infni-T' Labz" : 
                           item === "Music" ? "AI Music" : 
                           item === "Blog" ? "My Blog" : 

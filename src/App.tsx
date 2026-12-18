@@ -79,6 +79,7 @@ import { Vortex } from "./components/Vortex";
 import { MedusaImage } from "./components/MedusaImage";
 
 import { LinksPage } from "./components/pages/LinksPage";
+import { LinkTreePage } from "./components/pages/LinkTreePage";
 import { ProjectsPage } from "./components/pages/ProjectsPage";
 import { AppsPage } from "./components/pages/AppsPage";
 import { JournalPage } from "./components/pages/JournalPage";
@@ -100,6 +101,8 @@ import { ServicesPage } from "./components/pages/ServicesPage";
 import { PromptsPage } from "./components/pages/PromptsPage";
 import { CommunityPage } from "./components/pages/CommunityPage";
 import { ResourcesPage } from "./components/pages/ResourcesPage";
+import { PrivacyPage } from "./components/pages/PrivacyPage";
+import { TermsPage } from "./components/pages/TermsPage";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { VerticalHeader } from "./components/VerticalHeader";
 
@@ -145,6 +148,7 @@ export default function App() {
     if (path.startsWith("/store")) return "Store";
     if (path.startsWith("/vortex")) return "Vortex";
     if (path.startsWith("/services")) return "Services";
+    if (path.startsWith("/link-tree") || path.startsWith("/linktree")) return "LinkTree";
     if (path.startsWith("/links")) return "Links";
     if (path.startsWith("/prompts")) return "Prompts";
     if (path.startsWith("/community")) return "Community";
@@ -155,12 +159,15 @@ export default function App() {
     if (path.startsWith("/toolspedia")) return "Toolspedia";
     if (path.startsWith("/flagships")) return "Flagships";
     if (path.startsWith("/resources") || path.startsWith("/free-resources")) return "Resources";
+    if (path.startsWith("/privacy")) return "Privacy";
+    if (path.startsWith("/terms")) return "Terms";
     return "Home";
   }, [location.pathname]);
 
   const setActiveTab = (tab: Category) => {
     if (tab === "Home") navigate("/");
     else if (tab === "CaseStudies") navigate("/case-studies");
+    else if (tab === "LinkTree") navigate("/link-tree");
     else navigate(`/${tab.toLowerCase()}`);
   };
 
@@ -177,6 +184,7 @@ export default function App() {
   const [isInImmersiveMode, setIsInImmersiveMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [linkTreeView, setLinkTreeView] = useState<"linktree" | "bento">("linktree");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [hideCustomCursor, setHideCustomCursor] = useState(() => {
     const val = localStorage.getItem("abdulrahman_hideCursor_v3");
@@ -437,7 +445,47 @@ export default function App() {
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [activeTab]);
+
+    const pageTitles: Record<Category, string> = {
+      Home: "Abdulrahman Toor — SaaS Builder & AI Automation Architect",
+      LinkTree: "Link Tree | Abdulrahman Toor",
+      Links: "Links & Updates | Abdulrahman Toor",
+      Projects: "Selected Work & Projects | Abdulrahman Toor",
+      Apps: "INFNI-T' Labz & AI Apps | Abdulrahman Toor",
+      Flagships: "Flagships | Abdulrahman Toor",
+      CaseStudies: "Case Studies | Abdulrahman Toor",
+      Services: "Services & Roadmaps | Abdulrahman Toor",
+      Automation: "AI Automation & n8n Workflows | Abdulrahman Toor",
+      Blog: "Blog & Newsletter | Abdulrahman Toor",
+      Resources: "Free Resources | Abdulrahman Toor",
+      Connect: "Connect & Book a Call | Abdulrahman Toor",
+      About: "About Abdulrahman Toor | INFNI-T",
+      Reviews: "Client Reviews | Abdulrahman Toor",
+      Store: "Store | Abdulrahman Toor",
+      Prompts: "AI Prompts Library | Abdulrahman Toor",
+      Academy: "Academy | Abdulrahman Toor",
+      Journal: "Journal | Abdulrahman Toor",
+      Music: "AI Music | Abdulrahman Toor",
+      Feed: "Release Feed | Abdulrahman Toor",
+      Toolspedia: "Tools Pedia | Abdulrahman Toor",
+      Ebooks: "Ebooks | Abdulrahman Toor",
+      Community: "Community | Abdulrahman Toor",
+      Vortex: "Vortex Interactive | Abdulrahman Toor",
+      Success: "Success | Abdulrahman Toor",
+      Content: "Content | Abdulrahman Toor",
+      Privacy: "Privacy Policy | Abdulrahman Toor",
+      Terms: "Terms & Conditions | Abdulrahman Toor",
+    };
+
+    document.title = pageTitles[activeTab] || "Abdulrahman Toor — Portfolio";
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute(
+        "href",
+        `https://abdulrahman-t.web.app${location.pathname === "/" ? "/" : location.pathname}`
+      );
+    }
+  }, [activeTab, location.pathname]);
 
   React.useEffect(() => {
     if (activeTab !== "Apps") {
@@ -526,6 +574,14 @@ export default function App() {
             rocksLightEnabled={rocksLightEnabled}
             rocksLightColor={rocksLightColor}
             rocksLightIntensity={rocksLightIntensity}
+          />
+        );
+      case "LinkTree":
+        return (
+          <LinkTreePage
+            setActiveTab={setActiveTab}
+            viewMode={linkTreeView}
+            setViewMode={setLinkTreeView}
           />
         );
       case "Links":
@@ -618,10 +674,14 @@ export default function App() {
         return <CommunityPage />;
       case "Resources":
         return <ResourcesPage setActiveTab={setActiveTab} />;
+      case "Privacy":
+        return <PrivacyPage setActiveTab={setActiveTab} />;
+      case "Terms":
+        return <TermsPage setActiveTab={setActiveTab} />;
     }
   };
 
-  const isVerticalNav = headerLayout === "vertical" && !isInImmersiveMode && activeTab !== "Links" && activeTab !== "Vortex";
+  const isVerticalNav = headerLayout === "vertical" && !isInImmersiveMode && activeTab !== "Links" && activeTab !== "LinkTree" && activeTab !== "Vortex";
 
   return (
     <div
@@ -639,6 +699,7 @@ export default function App() {
       {/* 1. Main Minimal Floating Header for normal pages */}
       {!isInImmersiveMode &&
         activeTab !== "Links" &&
+        activeTab !== "LinkTree" &&
         activeTab !== "Vortex" && (
           <>
             {headerLayout === "horizontal" ? (
@@ -719,6 +780,83 @@ export default function App() {
         </header>
       )}
 
+      {/* 2b. Link Tree Page Header (Matching Glass Pill style with View Filters & Get Quote) */}
+      {!isInImmersiveMode && activeTab === "LinkTree" && (
+        <header className="w-full mb-8 md:mb-10 sticky top-6 md:top-8 z-50 px-4 flex justify-center">
+          <nav className="glass rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-2xl border border-white/10 max-w-full backdrop-blur-2xl">
+            {/* Left: Logo */}
+            <button
+              onClick={() => setActiveTab("Home")}
+              className="relative w-10 h-10 md:w-11 md:h-11 ml-0.5 flex-shrink-0 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all cursor-pointer"
+              title="Abdulrahman-T Home"
+            >
+              <img
+                src={logo1}
+                alt="Logo"
+                className="w-full h-full p-2 md:p-2.5 object-contain"
+              />
+            </button>
+
+            <div className="w-px h-7 bg-white/10 mx-0.5 flex-shrink-0" />
+
+            {/* Center: View Filter Buttons + Get Quote Button */}
+            <div className="flex items-center gap-1" role="tablist" aria-label="Link Tree view switcher">
+              <button
+                id="header-filter-linktree"
+                role="tab"
+                aria-selected={linkTreeView === "linktree"}
+                onClick={() => setLinkTreeView("linktree")}
+                className={cn(
+                  "rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-2 cursor-pointer",
+                  linkTreeView === "linktree"
+                    ? "bg-white/15 text-white border border-white/15 shadow-sm"
+                    : "text-white/55 hover:text-white hover:bg-white/5 border border-transparent",
+                )}
+              >
+                <List size={14} strokeWidth={1.8} />
+                <span>Link Tree</span>
+              </button>
+
+              <button
+                id="header-filter-bento"
+                role="tab"
+                aria-selected={linkTreeView === "bento"}
+                onClick={() => setLinkTreeView("bento")}
+                className={cn(
+                  "rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-2 cursor-pointer",
+                  linkTreeView === "bento"
+                    ? "bg-white/15 text-white border border-white/15 shadow-sm"
+                    : "text-white/55 hover:text-white hover:bg-white/5 border border-transparent",
+                )}
+              >
+                <LayoutGrid size={14} strokeWidth={1.8} />
+                <span>Bento</span>
+              </button>
+
+              <button
+                id="header-linktree-get-quote"
+                onClick={() => setActiveTab("Connect")}
+                className="ml-1 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1 whitespace-nowrap shrink-0 px-3.5 py-2 bg-white text-black hover:bg-neutral-100 shadow-md hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+              >
+                <span>Get Quote</span>
+                <ArrowRight size={13} strokeWidth={2.2} className="-rotate-45" />
+              </button>
+            </div>
+
+            <div className="w-px h-7 bg-white/10 mx-0.5 flex-shrink-0" />
+
+            {/* Right: Home Icon */}
+            <button
+              onClick={() => setActiveTab("Home")}
+              className="relative rounded-full text-xs font-semibold transition-all duration-200 flex items-center justify-center px-3 py-2.5 md:px-3.5 md:py-2.5 text-white/50 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+              title="Home"
+            >
+              <Home size={18} />
+            </button>
+          </nav>
+        </header>
+      )}
+
       {/* 3. Vortex Header: floating "Go Back" button */}
       {activeTab === "Vortex" && (
         <div className="fixed top-6 left-6 z-50">
@@ -736,11 +874,13 @@ export default function App() {
       <main
         className={cn(
           "w-full flex-1 transition-all duration-500 relative z-10",
-          headerLayout === "vertical" && !isInImmersiveMode && activeTab !== "Links" && activeTab !== "Vortex" && activeTab === "Home"
+          headerLayout === "vertical" && !isInImmersiveMode && activeTab !== "Links" && activeTab !== "LinkTree" && activeTab !== "Vortex" && activeTab === "Home"
             ? "mt-16 md:mt-0"
             : "",
           isInImmersiveMode || activeTab === "Home" || activeTab === "Vortex"
             ? "max-w-full"
+            : activeTab === "LinkTree"
+            ? "max-w-[1380px] mx-auto pt-4 md:pt-6 pb-16 px-4 sm:px-6 lg:px-8"
             : "max-w-[1380px] mx-auto pt-24 md:pt-32 pb-12 px-4 sm:px-6 lg:px-8",
         )}
       >

@@ -1,0 +1,40 @@
+# Abdulrahman Toor (AbdulRahman-T)
+
+> Creative Technologist, Full-Stack SaaS Builder, and AI Automation Architect. Founder of INFNI-T (https://infni-t.online).
+
+## Identity & Summary
+Abdulrahman Toor builds scalable SaaS platforms, autonomous AI agent workflows (n8n, Gemini, LLM orchestration), high-conversion web applications, and spatial 3D/WebGL interactive experiences.
+
+- **Official Website**: https://abdulrahman-t.web.app/
+- **Link Tree / Bio Hub**: https://abdulrahman-t.web.app/link-tree
+- **Company / Agency (INFNI-T)**: https://infni-t.online
+- **Interactive 3D Portfolio V2**: https://ab-folio-portal-v2.vercel.app/
+- **XBuilds Launcher Portal**: https://launcher.xbuilds.online
+- **Contact Email**: abdulrahmant.official@gmail.com
+- **WhatsApp Direct**: https://wa.me/923094506904
+- **Strategy Call Booking**: https://calendly.com/digital-b3asts/quick-free-consultation
+
+## Core Services
+- **Web & SaaS Engineering**: Full-stack React, TypeScript, Next.js, Tailwind CSS, API integrations, and Apple HIG-grade user interfaces.
+- **AI Automation & Workflows**: Custom n8n automation pipelines, autonomous multi-agent systems, CRM synchronization, and voice/chat AI assistants.
+- **Interactive 3D & Brand Systems**: Three.js / WebGL spatial portals, motion graphics, and commercial product launch assets.
+
+## Key Pages
+- [Home & Studio](https://abdulrahman-t.web.app/): Main showcase, services overview, selected works, and client testimonials.
+- [Link Tree](https://abdulrahman-t.web.app/link-tree): Curated social channels, portals, free resources, and direct booking links.
+- [Services & Roadmaps](https://abdulrahman-t.web.app/services): Detailed service tiers, deliverables, and custom quotes.
+- [Selected Projects](https://abdulrahman-t.web.app/projects): Client websites, e-commerce storefronts, and commercial video reels.
+- [INFNI-T' Labz (Apps)](https://abdulrahman-t.web.app/apps): Production AI tools and SaaS platforms including NodeRaptor, KAIROS, Vesper AI Notes, Koe Audio Studio, and SnapCaption.
+- [Flagships](https://abdulrahman-t.web.app/flagships): Open-source & desktop flagship software including MurMur and SnapCaption.
+- [Case Studies](https://abdulrahman-t.web.app/case-studies): Deep architectural breakdowns such as MSN Global Trainings Portal.
+- [Blog & Newsletter](https://abdulrahman-t.web.app/blog): Engineering articles and Beehiiv dispatches.
+- [Connect](https://abdulrahman-t.web.app/connect): Direct communication channels and consultation booking.
+- [Privacy Policy](https://abdulrahman-t.web.app/privacy): Data privacy and local preference storage details.
+- [Terms & Conditions](https://abdulrahman-t.web.app/terms): Website usage and service engagement terms.
+
+## Social Profiles
+- X / Twitter: https://x.com/Mr_AbdulrahmanT
+- LinkedIn: https://www.linkedin.com/in/abdulrahman-t/
+- Instagram: https://www.instagram.com/abdulrahman.toor/
+- GitHub: https://github.com/Mr-ABX/
+- YouTube: https://www.youtube.com/@abdulrahman-toor/

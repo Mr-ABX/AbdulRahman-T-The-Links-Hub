@@ -2,6 +2,7 @@ import React from "react";
 
 export type Category =
   | "Home"
+  | "LinkTree"
   | "Links"
   | "Projects"
   | "CaseStudies"
@@ -25,7 +26,9 @@ export type Category =
   | "Feed"
   | "Toolspedia"
   | "Flagships"
-  | "Resources";
+  | "Resources"
+  | "Privacy"
+  | "Terms";
 
 export type ProjectCategory =
   | "Apps & Dev"

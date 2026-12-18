@@ -40,7 +40,8 @@ export const MainFooter = ({
   const platformLinks = [
     { name: "Vortex", tab: "Vortex", badge: "Interactive" },
     { name: "Store", tab: "Store" },
-    { name: "Links", tab: "Links" },
+    { name: "Link Tree", tab: "LinkTree" },
+    { name: "Links & Updates", tab: "Links" },
     { name: "Prompts", tab: "Prompts" },
     { name: "Infni-T' Labz", tab: "Apps" },
     { name: "Toolspedia", tab: "Toolspedia" },
@@ -135,10 +136,28 @@ export const MainFooter = ({
               </button>
             </div>
 
-            {/* Copyright Info placed cleanly underneath buttons without operational status */}
-            <div className="pt-2 text-xs font-mono text-white/35 space-y-0.5">
+            {/* Copyright & Legal Links */}
+            <div className="pt-2 text-xs font-mono text-white/35 space-y-1.5">
               <p>© {currentYear} Abdulrahman-T. All rights reserved.</p>
-              <p className="text-white/45">Crafted with precision &amp; intention.</p>
+              <div className="flex flex-wrap items-center gap-3 text-white/45">
+                <button
+                  id="footer-nav-privacy"
+                  type="button"
+                  onClick={() => handleNavClick("Privacy")}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Privacy Policy
+                </button>
+                <span aria-hidden="true">·</span>
+                <button
+                  id="footer-nav-terms"
+                  type="button"
+                  onClick={() => handleNavClick("Terms")}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Terms &amp; Conditions
+                </button>
+              </div>
             </div>
           </div>
 

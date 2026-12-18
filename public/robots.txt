@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# OpenAI / ChatGPT crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Google AI & Apple Intelligence
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://abdulrahman-t.web.app/sitemap.xml
+# AI Discovery Specification: https://abdulrahman-t.web.app/llms.txt

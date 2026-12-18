@@ -33,7 +33,7 @@ export const MainHeader = ({
 
   const navGroups = [
     { label: "Home", tab: "Home" },
-    { label: "Platform", items: ["Vortex", "Store", "Links", "Prompts", "Apps", "Toolspedia"] },
+    { label: "Platform", items: ["Vortex", "Store", "LinkTree", "Links", "Prompts", "Apps", "Toolspedia"] },
     { label: "Work", items: ["CaseStudies", "Flagships", "Projects", "Services", "Automation"] },
     { label: "Insights", items: ["Journal", "Academy", "Resources", "Music", "Blog", "Feed", "Ebooks"] },
     { label: "About", items: ["About", "Reviews", "Connect", "Community"] },
@@ -238,6 +238,10 @@ export const MainHeader = ({
                                 <span className="flex-1 truncate">
                                   {item === "CaseStudies"
                                     ? "Case Studies"
+                                    : item === "LinkTree"
+                                    ? "Link Tree"
+                                    : item === "Links"
+                                    ? "Links & Updates"
                                     : item === "Apps"
                                     ? "INFNI-T' LABZ"
                                     : item === "Music"
@@ -416,6 +420,10 @@ export const MainHeader = ({
                             <span className="truncate">
                               {item === "CaseStudies"
                                 ? "Case Studies"
+                                : item === "LinkTree"
+                                ? "Link Tree"
+                                : item === "Links"
+                                ? "Links & Updates"
                                 : item === "Apps"
                                 ? "INFNI-T' LABZ"
                                 : item === "Music"
