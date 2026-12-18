@@ -55,7 +55,7 @@ export const StorePage = () => {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() =>
-              window.open("https://abdulrahman-t.web.app/store", "_blank")
+              window.open("https://abdulrahman-t.web.app/store", "_blank", "noopener,noreferrer")
             }
             className="px-8 py-4 rounded-2xl bg-emerald-500 text-black text-sm font-bold hover:bg-emerald-400 transition-all shadow-[0_0_40px_rgba(16,185,129,0.3)] flex items-center justify-center gap-3 group"
           >

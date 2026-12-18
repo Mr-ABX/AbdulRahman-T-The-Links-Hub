@@ -14,6 +14,7 @@ import {
 import { ASSET_LINKS } from "../../constants/assets";
 import { Category } from "../../types";
 import { cn } from "../../lib/utils";
+import { LiquidCapsule } from "../shared/LiquidCapsule";
 
 export type LinkTreeViewMode = "linktree" | "bento";
 
@@ -171,26 +172,17 @@ const BeehiivBrandIcon = () => (
 
 const InfniTBrandIcon = () => (
   <WebsiteFavicon
-    src="https://infni-t.online/favicon.ico"
+    src={ASSET_LINKS.infnitLogoSvg}
     alt="INFNI-T"
+    bordered
     fallback={
-      <svg viewBox="0 0 40 40" className="w-10 h-10 shrink-0" aria-hidden="true">
-        <defs>
-          <linearGradient id="infniGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#6366F1" />
-          </linearGradient>
-        </defs>
-        <rect width="40" height="40" rx="11" fill="url(#infniGrad)" />
-        <path
-          d="M14.2 24.5c-2.5 0-4.4-2-4.4-4.5s1.9-4.5 4.4-4.5c2.2 0 3.7 1.6 5.8 4.5 2.1-2.9 3.6-4.5 5.8-4.5 2.5 0 4.4 2 4.4 4.5s-1.9 4.5-4.4 4.5c-2.2 0-3.7-1.6-5.8-4.5-2.1 2.9-3.6 4.5-5.8 4.5z"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <div className="w-10 h-10 rounded-xl bg-[#0d0d16] border border-white/15 flex items-center justify-center p-2 shrink-0">
+        <svg viewBox="0 0 30 25" className="w-full h-full" fill="none" aria-hidden="true">
+          <path d="M12.3449 0.0010544L0 12.346L12.3449 24.6909V17.8197L6.87121 12.346L12.3449 6.87226V0.0010544Z" fill="#FFFFFF" />
+          <path d="M17.3528 17.8207L22.8276 12.346L17.3528 6.87121V0L29.6988 12.346L17.3528 24.6919V17.8207Z" fill="#FFFFFF" />
+          <path d="M14.8518 17.3333L9.86444 12.346L14.8518 7.35867L19.8391 12.346L14.8518 17.3333Z" fill="#DF2E38" />
+        </svg>
+      </div>
     }
   />
 );
@@ -532,6 +524,21 @@ export const LinkTreePage = ({
     </button>
   );
 
+  const renderSilverLiquidPill = () => (
+    <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#0d0d18]/90 border border-white/[0.14] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_8px_24px_rgba(0,0,0,0.55)]">
+      <LiquidCapsule
+        color1="#1E293B"
+        color2="#CBD5E1"
+        showOnMobile={true}
+        animated={true}
+        className="w-8 sm:w-9 h-3.5 sm:h-4 shadow-[0_0_14px_rgba(203,213,225,0.35)] border border-white/15"
+      />
+      <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-white/85">
+        Studio // Links
+      </span>
+    </div>
+  );
+
   const cardSurface =
     "rounded-3xl bg-[#0d0d14] border border-white/[0.08] hover:border-white/[0.2] hover:bg-[#12121b] transition-all duration-200 hover:-translate-y-1 shadow-[0_8px_30px_rgba(0,0,0,0.45)]";
 
@@ -547,9 +554,11 @@ export const LinkTreePage = ({
             transition={{ duration: 0.22, ease: [0.16, 1, 0.32, 1] }}
             className="max-w-[560px] mx-auto space-y-10 pt-2"
           >
-            {/* Open Profile Header (No outer box) */}
+            {/* Open Profile Header: Avatar -> Silver Liquid Pill -> Name */}
             <div className="flex flex-col items-center text-center">
-              {renderAvatar("w-28 h-28 sm:w-32 sm:h-32 mb-5")}
+              {renderAvatar("w-28 h-28 sm:w-32 sm:h-32 mb-4")}
+
+              <div className="mb-3">{renderSilverLiquidPill()}</div>
 
               <h1 className="text-3xl font-bold text-white tracking-tight">
                 Abdulrahman Toor
@@ -594,11 +603,13 @@ export const LinkTreePage = ({
             transition={{ duration: 0.22, ease: [0.16, 1, 0.32, 1] }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pt-2 md:pt-4"
           >
-            {/* Left Open Profile Area (No card/box, larger circular avatar) */}
+            {/* Left Open Profile Area: Avatar -> Silver Liquid Pill -> Name */}
             <aside className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col items-center text-center lg:items-start lg:text-left">
               {renderAvatar("w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48")}
 
-              <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-6">
+              <div className="mt-5 mb-3">{renderSilverLiquidPill()}</div>
+
+              <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
                 Abdulrahman Toor
               </h1>
               <p className="text-sm sm:text-base text-white/55 mt-2 leading-relaxed max-w-xs">

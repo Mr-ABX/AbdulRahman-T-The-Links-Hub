@@ -20,5 +20,6 @@ export const ASSET_LINKS = {
   // My full pfp image
   myPfpFull: "https://raw.githubusercontent.com/Mr-ABX/Web-Apps-Data/main/abdulrahmant.web.app%20%7C%20Abdulrahman%20Personal%20Links%20App%20-%20assets/my-pfp-full.jpeg",
 
-  // Add future asset links below this line...
+  // Official INFNI-T Online brand icon
+  infnitLogoSvg: "https://infni-t.online/logo-icon.svg",
 };

@@ -66,7 +66,7 @@ export const EbookModal = ({
                 <div className="space-y-3">
                   <button
                     onClick={() =>
-                      window.open(selectedEbook.polarLink, "_blank")
+                      window.open(selectedEbook.polarLink, "_blank", "noopener,noreferrer")
                     }
                     className="w-full p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 transition-all flex items-center justify-between group"
                   >
@@ -94,6 +94,7 @@ export const EbookModal = ({
                       window.open(
                         "https://www.amazon.com/dp/B0DCKCGN9T/ref=sr_1_1",
                         "_blank",
+                        "noopener,noreferrer",
                       )
                     }
                     className="w-full p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all flex items-center justify-between group"

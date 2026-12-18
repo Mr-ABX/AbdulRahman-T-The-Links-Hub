@@ -26,6 +26,7 @@ export const ConnectPage = () => {
           window.open(
             "https://calendly.com/digital-b3asts/quick-free-consultation",
             "_blank",
+            "noopener,noreferrer",
           )
         }
       >
@@ -59,6 +60,7 @@ export const ConnectPage = () => {
           <a
             href="https://wa.me/923094506904"
             target="_blank"
+            rel="noopener noreferrer"
             className="px-6 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-500/20"
           >
             Start Chat
@@ -113,6 +115,7 @@ export const ConnectPage = () => {
           <a
             href="https://www.instagram.com/abdulrahman.toor/"
             target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-2xl bg-pink-500/10 text-pink-400 hover:scale-110 transition-transform"
             title="Instagram"
           >
@@ -121,6 +124,7 @@ export const ConnectPage = () => {
           <a
             href="https://www.linkedin.com/in/abdulrahman-t/"
             target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-2xl bg-blue-600/10 text-blue-600 hover:scale-110 transition-transform"
             title="LinkedIn"
           >
@@ -129,6 +133,7 @@ export const ConnectPage = () => {
           <a
             href="https://github.com/Mr-ABX/"
             target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-2xl bg-white/5 text-white hover:scale-110 transition-transform"
             title="GitHub"
           >
@@ -137,6 +142,7 @@ export const ConnectPage = () => {
           <a
             href="https://x.com/Mr_AbdulrahmanT"
             target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-2xl bg-white/5 text-white hover:scale-110 transition-transform"
             title="Twitter/X"
           >
@@ -145,6 +151,7 @@ export const ConnectPage = () => {
           <a
             href="https://www.youtube.com/@abdulrahman-toor/"
             target="_blank"
+            rel="noopener noreferrer"
             className="p-3 rounded-2xl bg-red-500/10 text-red-500 hover:scale-110 transition-transform"
             title="YouTube"
           >

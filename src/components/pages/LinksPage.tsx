@@ -545,7 +545,8 @@ export const LinksPage = ({
                 onClick={() =>
                   window.open(
                     "https://calendly.com/digital-b3asts/quick-free-consultation",
-                    "_blank"
+                    "_blank",
+                    "noopener,noreferrer"
                   )
                 }
               >

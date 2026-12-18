@@ -1,33 +1,83 @@
+# Default rule: allow standard public pages while blocking internal build/API files
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*.map$
 
-# OpenAI / ChatGPT crawlers
+# Search Engines (Google, Bing, Apple)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Live AI Search & User-Initiated Lookup Bots (kept enabled for AI search visibility)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
-# Perplexity AI
 User-agent: PerplexityBot
 Allow: /
 
-# Anthropic Claude
-User-agent: ClaudeBot
-Allow: /
+# Block Bulk Data Scrapers, Training Harvesters & Aggressive SEO Bots
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
 
 User-agent: anthropic-ai
-Allow: /
+Disallow: /
 
-# Google AI & Apple Intelligence
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
 
 Sitemap: https://abdulrahman-t.web.app/sitemap.xml
 # AI Discovery Specification: https://abdulrahman-t.web.app/llms.txt
